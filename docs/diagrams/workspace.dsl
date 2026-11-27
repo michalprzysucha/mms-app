@@ -1,4 +1,4 @@
-workspace "MMS" "Matchmaking System" {
+    workspace "MMS" "Matchmaking System" {
 
     model {
         u = person "User"
@@ -11,7 +11,6 @@ workspace "MMS" "Matchmaking System" {
                 ranking = component "Ranking"
                 roomCreator = component "Room Creator"
                 matchMaker = component "Matchmaker"
-                queue = component "Queue"
                 match = component "Match"
             }
             db = container "Database" {
@@ -30,18 +29,11 @@ workspace "MMS" "Matchmaking System" {
         discordApiAdapter -> ranking "Show player statistics"
         discordApiAdapter -> ranking "Show top players"
         discordApiAdapter -> roomCreator "Create room"
-        discordApiAdapter -> queue "Join queue"
-        discordApiAdapter -> queue "Leave queue"
+        discordApiAdapter -> matchMaker "Join queue"
+        discordApiAdapter -> matchMaker "Leave queue"
         discordApiAdapter -> match "Submit match result"
         discordApiAdapter -> match "Confirm match result"
         discordApiAdapter -> match "Manually cancel match"
-
-        queue -> matchMaker "Player joined queue event" {
-            tags "Event"
-        }
-        queue -> matchMaker "Player left queue event" {
-            tags "Event"
-        }
 
         matchMaker -> match "Create match"
         matchMaker -> ranking "Get players ranking"
