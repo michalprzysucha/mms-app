@@ -7,6 +7,10 @@ plugins {
 group = 'org.example'
 version = findProperty('appVersion') ?: '0.0.1-SNAPSHOT'
 
+ext {
+    jdaVersion = '6.7.0'
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
@@ -24,6 +28,7 @@ configurations {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation("net.dv8tion:JDA:${jdaVersion}")
     compileOnly 'org.projectlombok:lombok:1.18.48'
 
     annotationProcessor 'org.projectlombok:lombok:1.18.48'
