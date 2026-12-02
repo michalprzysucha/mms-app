@@ -174,7 +174,7 @@
           "id" : "9",
           "name" : "Room Creator",
           "properties" : {
-            "structurizr.dsl.identifier" : "roomCreator"
+            "structurizr.dsl.identifier" : "channelCreator"
           },
           "tags" : "Element,Component"
         }, {

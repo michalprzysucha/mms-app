@@ -1,25 +1,25 @@
-# Create chat room
+# Create chat channel
 
 ## User Story
 
 As a Discord server administrator,
-I want to create chat rooms for chosen players. Additionally, I want to be able to specify which server roles to add
-to the newly created room.
+I want to create chat channels for chosen players. Additionally, I want to be able to specify which server roles to add
+to the newly created channel.
 
-## Scenario: Administrator creates a room 
+## Scenario: Administrator creates a channel 
 
 ### **Given** 
 
 - Discord server
 - administrator or equivalent role
 - players' names
-- room name
+- channel name
 - roles names to add
 
 ### **When**
 
-The administrator creates the room 
+The administrator creates the channel 
 
 ### **Then**
 
-The room is created with specified players and roles.
+The channel is created with specified players and roles.

@@ -9,7 +9,7 @@
                 discordApiAdapter = component "Discord API Adapter"
                 player = component "Player"
                 ranking = component "Ranking"
-                roomCreator = component "Room Creator"
+                channelCreator = component "Channel Creator"
                 matchMaker = component "Matchmaker"
                 match = component "Match"
             }
@@ -28,7 +28,7 @@
         discordApiAdapter -> ranking "Remove player"
         discordApiAdapter -> ranking "Show player statistics"
         discordApiAdapter -> ranking "Show top players"
-        discordApiAdapter -> roomCreator "Create room"
+        discordApiAdapter -> channelCreator "Create channel"
         discordApiAdapter -> matchMaker "Join queue"
         discordApiAdapter -> matchMaker "Leave queue"
         discordApiAdapter -> match "Submit match result"
@@ -38,7 +38,7 @@
         matchMaker -> match "Create match"
         matchMaker -> ranking "Get players ranking"
 
-        match -> roomCreator "Create room"
+        match -> channelCreator "Create channel"
         match -> ranking "Update players ranking"
 
         ranking -> player "Create player"
