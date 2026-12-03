@@ -43,9 +43,10 @@ class ChannelCreatorServiceSpec extends Specification {
         )
 
         when:
-        channelCreatorService.createChannel(command)
+        def result = channelCreatorService.createChannel(command)
 
         then:
+        result == channelAction
         1 * guild.createTextChannel("match-room") >> channelAction
         1 * guild.getPublicRole() >> publicRole
         1 * channelAction.addPermissionOverride(publicRole, NO_PERMISSIONS, PRIVATE_ACCESS_PERMISSIONS) >> channelAction
@@ -53,6 +54,5 @@ class ChannelCreatorServiceSpec extends Specification {
         1 * channelAction.addPermissionOverride(secondRole, PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS) >> channelAction
         1 * channelAction.addPermissionOverride(firstPlayer, PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS) >> channelAction
         1 * channelAction.addPermissionOverride(secondPlayer, PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS) >> channelAction
-        1 * channelAction.queue(_ as Consumer)
     }
 }

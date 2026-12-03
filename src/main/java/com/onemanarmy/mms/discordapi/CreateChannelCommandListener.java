@@ -67,8 +67,21 @@ class CreateChannelCommandListener extends ListenerAdapter {
                 event.getOption("channel-name"));
         List<Role> roles = resolveRoles(event.getOption(FIRST_ROLE), event.getOption(SECOND_ROLE));
 
-        channelCreatorFacade.createChannel(toCreateChannelCommand(
+        var action = channelCreatorFacade.createChannel(toCreateChannelCommand(
                 event.getGuild(), channelName, firstPlayer, secondPlayer, roles));
+
+        action.queue(
+                channel -> {
+                    log.info("Channel created: {}", channel.getName());
+                    event.reply("Channel " + channel.getName() + " created successfully.")
+                            .setEphemeral(true).queue();
+                },
+                error -> {
+                    log.error("Failed to create channel", error);
+                    event.reply("Failed to create channel: " + error.getMessage())
+                            .setEphemeral(true).queue();
+                }
+        );
     }
 
     private static SlashCommandOption[] prepareOptions() {
