@@ -10,11 +10,13 @@ import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
+import net.dv8tion.jda.api.interactions.commands.OptionMapping;
 import net.dv8tion.jda.api.interactions.commands.OptionType;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -35,6 +37,7 @@ class CreateChannelCommandListener extends ListenerAdapter {
 
     @EventListener(ApplicationReadyEvent.class)
     void registerCommand() {
+        discordApiAdapter.addEventListener(this);
         log.debug("Registering command {}", CREATE_CHANNEL_COMMAND_NAME);
 
         discordApiAdapter.registerSlashCommand(
@@ -61,24 +64,15 @@ class CreateChannelCommandListener extends ListenerAdapter {
         String channelName = resolveChannelName(
                 firstPlayer,
                 secondPlayer,
-                event.getOption("channel-name").getAsString());
-        List<Role> roles = List.of(
-                Role.builder().discordRole(event.getOption(FIRST_ROLE).getAsRole()).build(),
-                Role.builder().discordRole(event.getOption(SECOND_ROLE).getAsRole()).build()
-        );
+                event.getOption("channel-name"));
+        List<Role> roles = resolveRoles(event.getOption(FIRST_ROLE), event.getOption(SECOND_ROLE));
 
-        channelCreatorFacade.createChannel(
-                toCreateChannelCommand(event.getGuild(), channelName, firstPlayer, secondPlayer, roles));
+        channelCreatorFacade.createChannel(toCreateChannelCommand(
+                event.getGuild(), channelName, firstPlayer, secondPlayer, roles));
     }
 
     private static SlashCommandOption[] prepareOptions() {
         return new SlashCommandOption[] {
-                SlashCommandOption.builder()
-                        .name("channel-name")
-                        .description("Name of the channel to create")
-                        .type(OptionType.STRING)
-                        .required(false)
-                        .build(),
                 SlashCommandOption.builder()
                         .name(FIRST_PLAYER)
                         .description("First player in a match")
@@ -90,6 +84,12 @@ class CreateChannelCommandListener extends ListenerAdapter {
                         .description("Second player in a match")
                         .type(OptionType.USER)
                         .required(true)
+                        .build(),
+                SlashCommandOption.builder()
+                        .name("channel-name")
+                        .description("Name of the channel to create")
+                        .type(OptionType.STRING)
+                        .required(false)
                         .build(),
                 SlashCommandOption.builder()
                         .name(FIRST_ROLE)
@@ -106,13 +106,24 @@ class CreateChannelCommandListener extends ListenerAdapter {
         };
     }
 
-    private String resolveChannelName(Member firstPlayer, Member secondPlayer, String channelName) {
-        if (channelName == null || channelName.isEmpty()) {
+    private String resolveChannelName(Member firstPlayer, Member secondPlayer, OptionMapping channelNameOption) {
+        if (channelNameOption == null) {
             return "%s-%s".formatted(
                     firstPlayer.getEffectiveName().toLowerCase(),
                     secondPlayer.getEffectiveName().toLowerCase());
         }
-        return channelName;
+        return channelNameOption.getAsString();
+    }
+
+    private List<Role> resolveRoles(OptionMapping firstRoleOption, OptionMapping secondRoleOption) {
+        List<Role> roles = new ArrayList<>();
+        if (firstRoleOption != null) {
+            roles.add(Role.builder().discordRole(firstRoleOption.getAsRole()).build());
+        }
+        if (secondRoleOption != null) {
+            roles.add(Role.builder().discordRole(secondRoleOption.getAsRole()).build());
+        }
+        return roles;
     }
 
     private CreateChannelCommand toCreateChannelCommand(
