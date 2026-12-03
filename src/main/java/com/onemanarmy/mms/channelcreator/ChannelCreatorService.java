@@ -22,7 +22,7 @@ class ChannelCreatorService {
     );
 
 
-    void createChannel(CreateChannelCommand command) {
+    ChannelAction<TextChannel> createChannel(CreateChannelCommand command) {
         log.info("Received command to create channel: {}", command);
 
         Guild guild = command.guild();
@@ -31,7 +31,7 @@ class ChannelCreatorService {
                 .addPermissionOverride(command.firstPlayer(), PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS)
                 .addPermissionOverride(command.secondPlayer(), PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS);
         addRolesToChannel(command, channelAction);
-        channelAction.queue(channel -> log.info("Channel created: {}", channel.getName()));
+        return channelAction;
     }
 
     private void addRolesToChannel(CreateChannelCommand command, ChannelAction<TextChannel> action) {
