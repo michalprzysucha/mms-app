@@ -4,6 +4,8 @@ import com.onemanarmy.mms.channelcreator.dto.CreateChannelCommand;
 import lombok.extern.slf4j.Slf4j;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.entities.Guild;
+import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
+import net.dv8tion.jda.api.requests.restaction.ChannelAction;
 import org.springframework.stereotype.Service;
 
 import java.util.EnumSet;
@@ -24,12 +26,17 @@ class ChannelCreatorService {
         log.info("Received command to create channel: {}", command);
 
         Guild guild = command.guild();
-        guild.createTextChannel(command.channelName())
+        var channelAction = guild.createTextChannel(command.channelName())
                 .addPermissionOverride(guild.getPublicRole(), NO_PERMISSIONS, PRIVATE_ACCESS_PERMISSIONS)
-                .addPermissionOverride(command.roles().get(0).discordRole(), PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS)
-                .addPermissionOverride(command.roles().get(1).discordRole(), PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS)
                 .addPermissionOverride(command.firstPlayer(), PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS)
-                .addPermissionOverride(command.secondPlayer(), PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS)
-                .queue(channel -> log.info("Channel created: {}", channel.getName()));
+                .addPermissionOverride(command.secondPlayer(), PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS);
+        addRolesToChannel(command, channelAction);
+        channelAction.queue(channel -> log.info("Channel created: {}", channel.getName()));
+    }
+
+    private void addRolesToChannel(CreateChannelCommand command, ChannelAction<TextChannel> action) {
+        command.roles().forEach(role ->
+                action.addPermissionOverride(role.discordRole(), PRIVATE_ACCESS_PERMISSIONS, NO_PERMISSIONS)
+        );
     }
 }
