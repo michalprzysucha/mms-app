@@ -3,6 +3,7 @@ package com.onemanarmy.mms.discordapi
 import com.onemanarmy.mms.UnitTestBase
 import com.onemanarmy.mms.channelcreator.ChannelCreatorFacade
 import com.onemanarmy.mms.channelcreator.dto.CreateChannelCommand
+import io.micrometer.observation.ObservationRegistry
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent
 import spock.lang.Subject
@@ -12,9 +13,10 @@ import java.util.function.Consumer
 class CreateChannelCommandListenerSpec extends UnitTestBase {
 
     ChannelCreatorFacade channelCreatorFacade = Mock()
+    ObservationRegistry observationRegistry = ObservationRegistry.create()
 
     @Subject
-    CreateChannelCommandListener listener = new CreateChannelCommandListener(channelCreatorFacade)
+    CreateChannelCommandListener listener = new CreateChannelCommandListener(channelCreatorFacade, observationRegistry)
 
     def "creates a channel with the default name and no roles"() {
 
