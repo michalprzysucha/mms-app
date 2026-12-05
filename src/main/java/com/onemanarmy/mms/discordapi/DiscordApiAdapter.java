@@ -12,10 +12,10 @@ import java.util.List;
 @RequiredArgsConstructor
 class DiscordApiAdapter {
 
-    private final JDA discordApi;
+    private final JDA jda;
 
     public void addEventListener(EventListener listener) {
-        discordApi.addEventListener(listener);
+        jda.addEventListener(listener);
     }
 
     public void registerSlashCommand(
@@ -31,6 +31,6 @@ class DiscordApiAdapter {
         permissions.forEach(slashCommandPermission ->
                 command.setDefaultPermissions(DefaultMemberPermissions.enabledFor(slashCommandPermission.permission())));
 
-        discordApi.upsertCommand(command).queue();
+        jda.upsertCommand(command).queue();
     }
 }
