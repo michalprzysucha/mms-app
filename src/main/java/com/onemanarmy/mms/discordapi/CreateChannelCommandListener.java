@@ -3,6 +3,8 @@ package com.onemanarmy.mms.discordapi;
 import com.onemanarmy.mms.channelcreator.ChannelCreatorFacade;
 import com.onemanarmy.mms.channelcreator.dto.CreateChannelCommand;
 import com.onemanarmy.mms.channelcreator.dto.Role;
+import io.micrometer.observation.Observation;
+import io.micrometer.observation.ObservationRegistry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.dv8tion.jda.api.entities.Guild;
@@ -28,12 +30,20 @@ import static com.onemanarmy.mms.discordapi.CreateChannelCommandRegistrator.SECO
 class CreateChannelCommandListener extends ListenerAdapter {
 
     private final ChannelCreatorFacade channelCreatorFacade;
+    private final ObservationRegistry observationRegistry;
 
     @Override
     public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
         if (!event.getName().equals(CREATE_CHANNEL_COMMAND_NAME)) {
             return;
         }
+
+        Observation.createNotStarted("create-channel", observationRegistry)
+                .lowCardinalityKeyValue("event", event.getName())
+                .observe(() -> handleChannelCreation(event));
+    }
+
+    private void handleChannelCreation(SlashCommandInteractionEvent event) {
         log.info("Received command: {}", CREATE_CHANNEL_COMMAND_NAME);
 
         Member firstPlayer = Objects.requireNonNull(
