@@ -24,7 +24,6 @@
 
         discordBot -> discordApiAdapter "Sends requests to"
 
-        discordApiAdapter -> ranking "Add player"
         discordApiAdapter -> ranking "Remove player"
         discordApiAdapter -> ranking "Show player statistics"
         discordApiAdapter -> ranking "Show top players"
@@ -37,6 +36,7 @@
 
         matchMaker -> match "Create match"
         matchMaker -> ranking "Get players ranking"
+        matchMaker -> ranking "[Add player to ranking if not present]"
 
         match -> channelCreator "Create channel"
         match -> ranking "Update players ranking"
