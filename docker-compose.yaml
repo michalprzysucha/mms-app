@@ -1,0 +1,15 @@
+services:
+  mms-service-postgres-db:
+    image: postgres:19.0-alpine3.24
+    container_name: mms-service-postgres-db
+    environment:
+        POSTGRES_USER: mms
+        POSTGRES_PASSWORD: mms
+        POSTGRES_DB: mms
+    ports:
+        - "5432:5432"
+    volumes:
+        - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
