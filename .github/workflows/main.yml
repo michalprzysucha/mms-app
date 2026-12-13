@@ -107,7 +107,6 @@ jobs:
             registryUrl: docker.io
             registryUsername: ${{ secrets.DOCKERHUB_USERNAME }}
             registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
-            environmentVariables: SPRING_PROFILES_ACTIVE=prod
   create_tag:
     name: Create Git tag
     needs: [generate_version, deploy]
