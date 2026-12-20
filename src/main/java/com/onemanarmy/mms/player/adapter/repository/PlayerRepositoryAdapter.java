@@ -12,7 +12,7 @@ public class PlayerRepositoryAdapter {
 
     private final PlayerJpaRepository playerJpaRepository;
 
-    public UUID createPlayer(Player player) {
+    public UUID save(Player player) {
         return playerJpaRepository.save(PlayerEntity.from(player)).getId();
     }
 }
