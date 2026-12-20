@@ -31,8 +31,11 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-micrometer-tracing-brave'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
     implementation 'io.micrometer:micrometer-tracing-bridge-brave'
-    implementation("net.dv8tion:JDA:${jdaVersion}")
+    implementation "net.dv8tion:JDA:${jdaVersion}"
+    implementation 'org.flywaydb:flyway-database-postgresql'
 
     compileOnly 'org.projectlombok:lombok:1.18.48'
 
