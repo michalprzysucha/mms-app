@@ -8,7 +8,7 @@
             backend = container "Backend" {
                 discordApiAdapter = component "Discord API Adapter"
                 player = component "Player"
-                ranking = component "Ranking"
+                player_statistics = component "Player statistics"
                 channelCreator = component "Channel Creator"
                 matchMaker = component "Matchmaker"
                 match = component "Match"
@@ -35,15 +35,15 @@
         discordApiAdapter -> match "Manually cancel match"
 
         matchMaker -> match "Create match"
-        matchMaker -> ranking "Get players ranking"
+        matchMaker -> player_statistics "Get players statistics"
         matchMaker -> player "[Add player to ranking if not present]"
 
         match -> channelCreator "Create channel"
-        match -> ranking "Update players ranking"
+        match -> player_statistics "Update players ranking"
 
-        player -> ranking "Create player"
-        player -> ranking "Remove player"
-        player -> ranking "Get player statistics"
+        player -> player_statistics "Create player"
+        player -> player_statistics "Remove player"
+        player -> player_statistics "Get player statistics"
 
 
     }
