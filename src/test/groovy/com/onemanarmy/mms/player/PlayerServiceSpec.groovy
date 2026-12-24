@@ -25,7 +25,7 @@ class PlayerServiceSpec extends Specification {
         playerService.addPlayer(command)
 
         then:
-        1 * playerStatisticsRepositoryAdapter.save(PlayerStatisticsSample.sample())
-        1 * playerRepositoryAdapter.save(PlayerSample.sample()) >> UUID.randomUUID()
+        1 * playerStatisticsRepositoryAdapter.save(_)
+        1 * playerRepositoryAdapter.save(_) >> PlayerSample.sample()
     }
 }

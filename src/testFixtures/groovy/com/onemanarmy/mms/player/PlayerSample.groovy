@@ -8,6 +8,7 @@ class PlayerSample {
 
     static Player sample() {
         Player.builder()
+                .id(UUID.randomUUID())
                 .name(NAME)
                 .discordId(DISCORD_ID)
                 .statistics(PlayerStatisticsSample.sample())
