@@ -8,6 +8,7 @@ import java.util.UUID;
 public record Player(
         UUID id,
         Long discordId,
-        String name
+        String name,
+        PlayerStatistics statistics
 ) {
 }
